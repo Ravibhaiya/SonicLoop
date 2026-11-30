@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Material Design 3 Expressive Dark Tonal Surfaces */
+  --color-m3-bg: #0f0d15;
+  --color-m3-surface-low: #171420;
+  --color-m3-surface: #1d1928;
+  --color-m3-surface-high: #262134;
+  --color-m3-surface-highest: #312b42;
+  --color-m3-outline: #49415e;
+  --color-m3-outline-variant: #322c42;
+
+  /* Text & On-Surface */
+  --color-m3-on-surface: #f2edf9;
+  --color-m3-on-surface-muted: #b8aec9;
+  --color-m3-on-surface-subtle: #8c82a0;
+
+  /* Expressive Accents: Violet (Primary), Teal (Secondary/Signal), Coral (Record/Alert) */
+  --color-m3-violet: #c5adff;
+  --color-m3-violet-strong: #8b5cf6;
+  --color-m3-violet-container: #3e2b73;
+  --color-m3-on-violet: #1d0c4a;
+
+  --color-m3-teal: #5eead4;
+  --color-m3-teal-strong: #14b8a6;
+  --color-m3-teal-container: #0f3d39;
+  --color-m3-on-teal: #042523;
+
+  --color-m3-coral: #ff8075;
+  --color-m3-coral-strong: #f44d42;
+  --color-m3-coral-container: #5c1c18;
+  --color-m3-on-coral: #380705;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-m3-bg);
+    color: var(--color-m3-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-m3-bg);
+    color: var(--color-m3-on-surface);
+    letter-spacing: 0.008em;
+  }
+}
+
+@keyframes rec-ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+@keyframes rec-dot-blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes signal-bar-dance {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-rec-ring {
+  animation: rec-ring-pulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-rec-ring-delayed {
+  animation: rec-ring-pulse 2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s infinite;
+}
+
+.animate-rec-dot {
+  animation: rec-dot-blink 1.4s ease-in-out infinite;
+}
+
+.animate-signal-bar {
+  animation: signal-bar-dance 0.65s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rec-ring,
+  .animate-rec-ring-delayed,
+  .animate-rec-dot,
+  .animate-signal-bar {
+    animation: none;
+  }
+}
+
+/* Custom M3 range slider for audio playback scrubbing */
+input[type="range"].m3-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].m3-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+}
+
+input[type="range"].m3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-m3-violet);
+  border: 2px solid var(--color-m3-bg);
+  margin-top: -5px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].m3-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].m3-slider:focus-visible {
+  outline: 2px solid var(--color-m3-violet);
+  outline-offset: 4px;
+  border-radius: 9999px;
+}

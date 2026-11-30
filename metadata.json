@@ -1,0 +1,6 @@
+{
+  "name": "SonicLoop",
+  "description": "Clean Material Design 3 Expressive desktop utility for recording internal computer system audio with live waveform visualization and local saving.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

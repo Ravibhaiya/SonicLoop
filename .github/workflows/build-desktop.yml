@@ -1,0 +1,54 @@
+name: Build Snapdragon Desktop App
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-arm64:
+    permissions:
+      contents: write
+    # Use windows-11-arm for Public repos.
+    # If your repo is Private, change this line to: windows-latest
+    runs-on: windows-11-arm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Auto-initialize Tauri v2
+        if: hashFiles('src-tauri/tauri.conf.json') == ''
+        run: |
+          npx @tauri-apps/cli@latest init --ci `
+            --app-name "SonicLoop" `
+            --window-title "SonicLoop - Internal Audio Recorder" `
+            --frontend-dist "../dist" `
+            --dev-url "http://localhost:5173" `
+            --before-build-command "npm run build"
+
+      - name: Set unique bundle identifier
+        run: |
+          (Get-Content src-tauri/tauri.conf.json) -replace 'com\.tauri\.dev', 'com.sonicloop.app' | Set-Content src-tauri/tauri.conf.json
+
+      - name: Build Tauri app and create Release
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: app-v__VERSION__
+          releaseName: 'SonicLoop v__VERSION__'
+          releaseBody: 'Windows installer for internal audio recording.'
+          releaseDraft: false
+          prerelease: false
